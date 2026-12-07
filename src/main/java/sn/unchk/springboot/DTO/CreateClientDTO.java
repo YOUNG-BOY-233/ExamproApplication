@@ -1,15 +1,19 @@
 package sn.unchk.springboot.DTO;
 
-public class CreateClientDTO {
-    public String email() {
-        return null;
-    }
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
-    public String firstname() {
-        return null;
-    }
+public record CreateClientDTO(
 
-    public String lastname() {
-        return null;
-    }
+        @NotBlank
+        @Email
+        String email,
+
+        @NotBlank
+        String firstname,
+
+        @NotBlank
+        String lastname
+
+) {
 }

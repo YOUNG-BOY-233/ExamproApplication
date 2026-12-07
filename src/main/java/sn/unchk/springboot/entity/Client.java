@@ -1,5 +1,7 @@
+
 package sn.unchk.springboot.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,11 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@NoArgsConstructor
 @Getter
 @Setter
-public class Client
-{
+@NoArgsConstructor
+public class Client {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,8 +28,11 @@ public class Client
     @Column(unique = true, nullable = false)
     private String email;
 
-    @OneToMany(mappedBy = "client",
-    cascade = CascadeType.ALL,
-    orphanRemoval = true)
+    @OneToMany(
+            mappedBy = "client",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @JsonIgnore
     private List<Order> orders = new ArrayList<>();
 }
